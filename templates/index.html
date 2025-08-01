@@ -1,0 +1,632 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Salary Retro Calculator</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: #f5f5f7;
+            padding: 20px;
+            line-height: 1.6;
+        }
+        
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+            overflow: hidden;
+        }
+        
+        .header {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 30px;
+            text-align: center;
+            color: white;
+        }
+        
+        .header h1 {
+            font-size: 2.2rem;
+            font-weight: 300;
+        }
+        
+        .form-container {
+            padding: 40px;
+        }
+        
+        .section {
+            margin-bottom: 40px;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 25px;
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+        }
+        
+        .section-icon {
+            margin-right: 12px;
+            font-size: 1.6rem;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+        }
+        
+        input[type="text"], input[type="number"], input[type="date"] {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+        }
+        
+        input[type="text"]:focus, input[type="number"]:focus, input[type="date"]:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+        
+        .checkbox-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .checkbox-item {
+            display: flex;
+            align-items: center;
+        }
+        
+        .checkbox-item input[type="checkbox"] {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            accent-color: #667eea;
+        }
+        
+        .checkbox-item label {
+            margin-bottom: 0;
+            cursor: pointer;
+            font-weight: 400;
+        }
+        
+        .button-group {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 40px;
+        }
+        
+        .btn {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+        }
+        
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+        
+        .btn-secondary {
+            background: #f8f9fa;
+            color: #6c757d;
+            border: 2px solid #e9ecef;
+        }
+        
+        .btn-secondary:hover {
+            background: #e9ecef;
+            border-color: #adb5bd;
+        }
+        
+        .alert {
+            padding: 15px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            font-weight: 500;
+        }
+        
+        .alert-danger {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+        
+        .results-section {
+            margin-top: 40px;
+        }
+        
+        .adjustment-type {
+            background: rgba(102, 126, 234, 0.1);
+            color: #667eea;
+            font-size: 0.8rem;
+            padding: 4px 12px;
+            border-radius: 12px;
+            margin-left: 15px;
+            font-weight: 500;
+        }
+        
+        .calculation-step {
+            margin-bottom: 20px;
+        }
+        
+        .step-label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 500;
+            color: #555;
+            font-size: 16px;
+        }
+        
+        .step-calculation {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            background: white;
+            color: #333;
+            font-family: inherit;
+            font-weight: 400;
+        }
+        
+        .calculation-step.final .step-calculation {
+            background: #d4edda;
+            border-color: #c3e6cb;
+            font-weight: 600;
+            color: #155724;
+        }
+        
+        .formula-description {
+            color: #666;
+            font-size: 14px;
+            font-style: italic;
+            margin-bottom: 4px;
+            margin-top: 4px;
+        }
+        
+        .calculation-example {
+            color: #555;
+            font-size: 14px;
+            font-family: inherit;
+            font-weight: 500;
+            margin-bottom: 8px;
+            background: #f8f9fa;
+            padding: 6px 12px;
+            border-radius: 4px;
+            border: 1px solid #e9ecef;
+        }
+        
+        @media (max-width: 768px) {
+            .container {
+                margin: 10px;
+                border-radius: 8px;
+            }
+            
+            .form-container {
+                padding: 25px;
+            }
+            
+            .header {
+                padding: 20px;
+            }
+            
+            .header h1 {
+                font-size: 1.8rem;
+            }
+            
+            .checkbox-grid {
+                grid-template-columns: 1fr 1fr;
+            }
+            
+            .button-group {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <h1>Salary Retro Calculator</h1>
+        </div>
+        
+        <div class="form-container">
+            {% with messages = get_flashed_messages(with_categories=true) %}
+                {% if messages %}
+                    {% for category, message in messages %}
+                        <div class="alert alert-{{ 'danger' if category == 'error' else category }}">
+                            {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+            
+            <form method="POST" action="{{ url_for('calculate') }}">
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">💰</span>
+                        Salary Information
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="old_monthly_rate">Old Monthly Rate (₱)</label>
+                        <input type="text" id="old_monthly_rate" name="old_monthly_rate" 
+                               placeholder="30,000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="new_monthly_rate">New Monthly Rate (₱)</label>
+                        <input type="text" id="new_monthly_rate" name="new_monthly_rate" 
+                               placeholder="40,000" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="factor_rate">Factor Rate (Work Days/Year)</label>
+                        <input type="number" id="factor_rate" name="factor_rate" 
+                               placeholder="261" required min="1">
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        <span class="section-icon">📅</span>
+                        Date Information
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cutoff_start_date">Cutoff Start Date</label>
+                        <input type="date" id="cutoff_start_date" name="cutoff_start_date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="cutoff_end_date">Cutoff End Date</label>
+                        <input type="date" id="cutoff_end_date" name="cutoff_end_date" required>
+                    </div>
+                    
+                    <div class="form-group">
+                        <label for="increase_start_date">Increase Start Date</label>
+                        <input type="date" id="increase_start_date" name="increase_start_date" required>
+                    </div>
+                </div>
+                
+                <div class="section">
+                    <div class="section-header">
+                        Active Days
+                    </div>
+                    
+                    <div class="checkbox-grid">
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="monday" name="monday" checked>
+                            <label for="monday">Monday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="tuesday" name="tuesday" checked>
+                            <label for="tuesday">Tuesday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="wednesday" name="wednesday" checked>
+                            <label for="wednesday">Wednesday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="thursday" name="thursday" checked>
+                            <label for="thursday">Thursday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="friday" name="friday" checked>
+                            <label for="friday">Friday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="saturday" name="saturday">
+                            <label for="saturday">Saturday</label>
+                        </div>
+                        <div class="checkbox-item">
+                            <input type="checkbox" id="sunday" name="sunday">
+                            <label for="sunday">Sunday</label>
+                        </div>
+                    </div>
+                </div>
+                
+            </form>
+            
+            <!-- Calculation Results Section -->
+            <div class="results-section" id="resultsSection" style="display: none;">
+                <div class="section-header">
+                    <span class="section-icon">📊</span>
+                    Calculation Results
+                    <span class="adjustment-type" id="adjustmentType"></span>
+                </div>
+                
+                <div class="calculation-step">
+                    <label class="step-label">Step 1: Rate Difference</label>
+                    <div class="formula-description">New Rate - Old Rate</div>
+                    <div class="calculation-example" id="step1Example">-</div>
+                    <div class="step-calculation" id="step1Calc">-</div>
+                </div>
+                
+                <div class="calculation-step">
+                    <label class="step-label">Step 2: Daily Rate Difference</label>
+                    <div class="formula-description">(Rate Difference × 12) ÷ Factor Rate</div>
+                    <div class="calculation-example" id="step2Example">-</div>
+                    <div class="step-calculation" id="step2Calc">-</div>
+                </div>
+                
+                <div class="calculation-step">
+                    <label class="step-label">Step 3: Active Days Count</label>
+                    <div class="formula-description">Count working days from increase date to cutoff end</div>
+                    <div class="calculation-example" id="step3Example">-</div>
+                    <div class="step-calculation" id="step3Calc">-</div>
+                </div>
+                
+                <div class="calculation-step final">
+                    <label class="step-label">Final Adjustment Amount</label>
+                    <div class="formula-description">Active Days × Daily Rate Difference</div>
+                    <div class="calculation-example" id="step4Example">-</div>
+                    <div class="step-calculation" id="step4Calc">-</div>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Format currency inputs with commas
+        function formatCurrency(input) {
+            let value = input.value.replace(/,/g, '');
+            if (value && !isNaN(value)) {
+                input.value = parseInt(value).toLocaleString();
+            }
+        }
+        
+        document.getElementById('old_monthly_rate').addEventListener('blur', function() {
+            formatCurrency(this);
+        });
+        
+        document.getElementById('new_monthly_rate').addEventListener('blur', function() {
+            formatCurrency(this);
+        });
+        
+        // Set default dates (current month)
+        window.addEventListener('DOMContentLoaded', function() {
+            const today = new Date();
+            const year = today.getFullYear();
+            const month = (today.getMonth() + 1).toString().padStart(2, '0');
+            
+            document.getElementById('cutoff_start_date').value = `${year}-${month}-01`;
+            document.getElementById('cutoff_end_date').value = `${year}-${month}-15`;
+            document.getElementById('increase_start_date').value = `${year}-${month}-07`;
+            
+            // Add event listeners for real-time calculation
+            setupRealTimeCalculation();
+        });
+        
+        function setupRealTimeCalculation() {
+            const inputs = [
+                'old_monthly_rate', 'new_monthly_rate', 'factor_rate',
+                'cutoff_start_date', 'cutoff_end_date', 'increase_start_date',
+                'monday', 'tuesday', 'wednesday', 'thursday', 'friday', 'saturday', 'sunday'
+            ];
+            
+            inputs.forEach(inputId => {
+                const element = document.getElementById(inputId);
+                if (element) {
+                    element.addEventListener('input', calculateResults);
+                    element.addEventListener('change', calculateResults);
+                }
+            });
+            
+            // Initial calculation
+            calculateResults();
+        }
+        
+        function calculateResults() {
+            try {
+                const data = getFormData();
+                if (!validateInputs(data)) {
+                    hideResults();
+                    return;
+                }
+                
+                const result = performCalculation(data);
+                displayResults(result, data);
+                showResults();
+            } catch (error) {
+                console.error('Calculation error:', error);
+                hideResults();
+            }
+        }
+        
+        function getFormData() {
+            const parseNumber = (str) => {
+                if (!str) return 0;
+                return parseFloat(str.replace(/,/g, '')) || 0;
+            };
+            
+            const parseDate = (str) => {
+                if (!str) return null;
+                return new Date(str);
+            };
+            
+            return {
+                oldMonthlyRate: parseNumber(document.getElementById('old_monthly_rate').value),
+                newMonthlyRate: parseNumber(document.getElementById('new_monthly_rate').value),
+                factorRate: parseInt(document.getElementById('factor_rate').value) || 0,
+                cutoffStartDate: parseDate(document.getElementById('cutoff_start_date').value),
+                cutoffEndDate: parseDate(document.getElementById('cutoff_end_date').value),
+                increaseStartDate: parseDate(document.getElementById('increase_start_date').value),
+                activeDays: {
+                    monday: document.getElementById('monday').checked,
+                    tuesday: document.getElementById('tuesday').checked,
+                    wednesday: document.getElementById('wednesday').checked,
+                    thursday: document.getElementById('thursday').checked,
+                    friday: document.getElementById('friday').checked,
+                    saturday: document.getElementById('saturday').checked,
+                    sunday: document.getElementById('sunday').checked
+                }
+            };
+        }
+        
+        function validateInputs(data) {
+            return data.oldMonthlyRate > 0 && 
+                   data.newMonthlyRate > 0 && 
+                   data.factorRate > 0 &&
+                   data.cutoffStartDate && 
+                   data.cutoffEndDate && 
+                   data.increaseStartDate &&
+                   data.cutoffStartDate <= data.cutoffEndDate &&
+                   Object.values(data.activeDays).some(day => day);
+        }
+        
+        function performCalculation(data) {
+            // Step 1: Rate Difference
+            const rateDifference = data.newMonthlyRate - data.oldMonthlyRate;
+            
+            // Step 2: Daily Rate Difference
+            const dailyRateDifference = (rateDifference * 12) / data.factorRate;
+            
+            // Step 3: Count Active Days
+            const activeDaysCount = countActiveDays(data);
+            
+            // Step 4: Final Adjustment
+            const finalAdjustment = dailyRateDifference * activeDaysCount;
+            
+            return {
+                rateDifference,
+                dailyRateDifference,
+                activeDaysCount,
+                finalAdjustment
+            };
+        }
+        
+        function countActiveDays(data) {
+            const adjustmentStart = new Date(Math.max(data.increaseStartDate, data.cutoffStartDate));
+            const adjustmentEnd = data.cutoffEndDate;
+            
+            if (adjustmentStart > adjustmentEnd) return 0;
+            
+            const activeWeekdays = [];
+            if (data.activeDays.monday) activeWeekdays.push(1);
+            if (data.activeDays.tuesday) activeWeekdays.push(2);
+            if (data.activeDays.wednesday) activeWeekdays.push(3);
+            if (data.activeDays.thursday) activeWeekdays.push(4);
+            if (data.activeDays.friday) activeWeekdays.push(5);
+            if (data.activeDays.saturday) activeWeekdays.push(6);
+            if (data.activeDays.sunday) activeWeekdays.push(0);
+            
+            let count = 0;
+            const currentDate = new Date(adjustmentStart);
+            
+            while (currentDate <= adjustmentEnd) {
+                if (activeWeekdays.includes(currentDate.getDay())) {
+                    count++;
+                }
+                currentDate.setDate(currentDate.getDate() + 1);
+            }
+            
+            return count;
+        }
+        
+        function formatCurrency(amount) {
+            return `₱${Math.abs(amount).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+        }
+        
+        function displayResults(result, data) {
+            // Step 1 - Rate Difference
+            document.getElementById('step1Example').textContent = 
+                `${formatCurrency(data.newMonthlyRate)} - ${formatCurrency(data.oldMonthlyRate)} = ${formatCurrency(result.rateDifference)}`;
+            document.getElementById('step1Calc').textContent = formatCurrency(result.rateDifference);
+            
+            // Step 2 - Daily Rate Difference
+            document.getElementById('step2Example').textContent = 
+                `(${formatCurrency(result.rateDifference)} × 12) ÷ ${data.factorRate} = ${formatCurrency(result.dailyRateDifference)}`;
+            document.getElementById('step2Calc').textContent = formatCurrency(result.dailyRateDifference);
+            
+            // Step 3 - Active Days Count
+            const adjustmentStart = new Date(Math.max(data.increaseStartDate, data.cutoffStartDate));
+            const activeDaysList = getActiveDaysList(data.activeDays);
+            document.getElementById('step3Example').textContent = 
+                `From ${adjustmentStart.toLocaleDateString()} to ${data.cutoffEndDate.toLocaleDateString()} (${activeDaysList}) = ${result.activeDaysCount} days`;
+            document.getElementById('step3Calc').textContent = `${result.activeDaysCount} days`;
+            
+            // Step 4 - Final Amount
+            document.getElementById('step4Example').textContent = 
+                `${result.activeDaysCount} × ${formatCurrency(result.dailyRateDifference)} = ${formatCurrency(result.finalAdjustment)}`;
+            document.getElementById('step4Calc').textContent = formatCurrency(result.finalAdjustment);
+            
+            // Adjustment type
+            const adjustmentType = getAdjustmentType(data);
+            document.getElementById('adjustmentType').textContent = adjustmentType;
+        }
+        
+        function getActiveDaysList(activeDays) {
+            const days = [];
+            if (activeDays.monday) days.push('Mon');
+            if (activeDays.tuesday) days.push('Tue');
+            if (activeDays.wednesday) days.push('Wed');
+            if (activeDays.thursday) days.push('Thu');
+            if (activeDays.friday) days.push('Fri');
+            if (activeDays.saturday) days.push('Sat');
+            if (activeDays.sunday) days.push('Sun');
+            
+            if (days.length === 5 && !activeDays.saturday && !activeDays.sunday) {
+                return 'Mon-Fri';
+            } else if (days.length === 7) {
+                return 'All days';
+            } else {
+                return days.join(', ');
+            }
+        }
+        
+        function getAdjustmentType(data) {
+            if (data.increaseStartDate > data.cutoffEndDate) {
+                return "Future-dated Increase";
+            } else if (data.increaseStartDate < data.cutoffStartDate) {
+                return "Backdated Increase";
+            } else {
+                return "Current Period Increase";
+            }
+        }
+        
+        function showResults() {
+            document.getElementById('resultsSection').style.display = 'block';
+        }
+        
+        function hideResults() {
+            document.getElementById('resultsSection').style.display = 'none';
+        }
+    </script>
+</body>
+</html>

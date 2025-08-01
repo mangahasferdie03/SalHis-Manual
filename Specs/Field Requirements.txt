@@ -1,0 +1,22 @@
+Basic Salary Retro Calculator
+
+Here are the fields that I need to compute the futuredated or backdated salary increase.
+
+A. Salary Information
+a.1. Old Monthly Rate - This is a numerical field. Should have propper comma (Ex. 40,000)
+a.2. - New Monthly Rate - This is a numerical field. Should have propper comma (Ex. 40,000)
+a.3. - Factor Rate (Work Days per Year) - This is a numerical field.
+
+B. Date Information - This is the effectivity date of the salary increase.
+b.1. Cutoff Start Date - This is the start date of the payroll period. This is a date picker
+b.2. Cutoff End Date - This is the end date of the payroll period. This is a date picker
+b.3. Increase Start Date - This is the start date of the increase (or the value placed in a.2). This is a date picker
+
+C. Active Days
+- In this section, we will put the days of the week with checkboxes. This will help us determine which days are active days.
+[] Sunday
+[] Monday
+[] Tuesday
+[] Wednesday
+[] Friday
+[] Saturday
